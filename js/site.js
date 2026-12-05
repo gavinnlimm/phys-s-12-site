@@ -74,6 +74,14 @@
     head.addEventListener('focus', () => { lastTouch = performance.now(); setCurrent(i); });
     head.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && performance.now() > hoverQuietUntil) { lastTouch = performance.now(); setCurrent(i); } });
   });
+  /* Deep links: /#hrc (or any row with an id) opens that row. */
+  function openFromHash() {
+    const i = rows.findIndex((r) => r.id && '#' + r.id === location.hash);
+    if (i >= 0) { lastTouch = performance.now(); setOpen(i); }
+  }
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+
   const list = document.querySelector('.rows');
   if (list) list.addEventListener('pointerleave', () => {
     const open = rows.findIndex((r) => r.classList.contains('is-active'));
